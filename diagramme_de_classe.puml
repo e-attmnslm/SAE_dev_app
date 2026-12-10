@@ -87,7 +87,7 @@ interface StrategieExport {
 
 class ExportPlantUML {
 + void exporter(Diagramme,File)
-- String genererTexte(Diagramme)
++ String genererTexte(Diagramme)
 }
 
 class ExportImage {
@@ -96,13 +96,11 @@ class ExportImage {
 
 class GenerationSquelettes {
 + void exporter(Diagramme,File)
-- String genererClasse(ClasseUML)
++ String genererClasse(ClasseUML)
 }
 
 class ControleurExport {
 - Diagramme modele
-- StrategieExport strategie
-+ void setStrategie(StrategieExport)
 + void handle(ActionEvent)
 }
 
@@ -127,5 +125,5 @@ StrategieExport <|.. ExportPlantUML
 StrategieExport <|.. ExportImage
 StrategieExport <|.. GenerationSquelettes
 ControleurExport --> "1" Diagramme : -modele
-ControleurExport --> "0..1" StrategieExport : -strategie
+Diagramme --> "0..1" StrategieExport : -strategie
 @enduml
