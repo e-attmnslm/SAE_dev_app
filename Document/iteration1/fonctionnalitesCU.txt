@@ -1,0 +1,5 @@
+Fonctionnalité(s) développée(s) lors de cette itération :
+Nous avons décider pour cette première itération de faire la première fonctionnalité, qui consiste à permettre à l'utilisateur de sélectionner (importer) un package Java, qui sera avant tout analysé afin de vérifier son accessibilité.
+Pour cela, un MVC sera mis en place afin de gérer une vue qui mettra en place la visibilité des actions directement dans la console. Ce MVC permettra également de gérer les évènements tel que le clic du bouton d'importation pour permettre à l'utilisateur de choisir un package dans une fenêtre de l'explorateur windows qui s'ouvrira.
+Pour vérifier que tout fonctionne bien, nous ferons attention à bien identifier les exceptions qui peuvent survenir lors du lancement du programme.
+Le cas d'utilisation correspondant sur le diagramme de cas s'intitule "Importer un package Java", c'est la première bulle en partant du haut.
