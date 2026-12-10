@@ -1,0 +1,131 @@
+@startuml
+interface Sujet {
++ void enregistrerObservateur(Observateur)
++ void supprimerObservateur(Observateur)
++ void notifierObservateurs()
+}
+
+interface Observateur {
++ void actualiser(Sujet)
+}
+
+class Diagramme {
+- ArrayList<ClasseUML> classes
+- ArrayList<Relation> relations
+- ArrayList<Observateur> observateurs
++ void ajouterClasse(ClasseUML)
++ void ajouterRelation(Relation)
++ void deplacerClasse(ClasseUML,double,double)
++ List<ClasseUML> getClasses()
++ List<Relation> getRelations()
++ void enregistrerObservateur(Observateur)
++ void supprimerObservateur(Observateur)
++ void notifierObservateurs()
+}
+
+class ClasseUML {
+- String nom
+- double x
+- double y
+- ArrayList<Attribut> attributs
+- ArrayList<Methode> methodes
++ String getNom()
++ void setPosition(double,double)
++ void ajouterAttribut(Attribut)
++ void ajouterMethode(Methode)
+}
+
+class Attribut {
+- String nom
+- String type
+- String visibilite
++ String toString()
+}
+
+class Methode {
+- String nom
+- String typeRetour
+- String visibilite
+- ArrayList<String> parametres
++ String toString()
+}
+
+class Relation {
+- ClasseUML source
+- ClasseUML cible
+- String type
++ ClasseUML getSource()
++ ClasseUML getCible()
++ String getType()
+}
+
+
+
+class VueDiagramme {
+- Diagramme modele
++ void actualiser(Sujet)
+}
+
+class VueInfos {
+- Diagramme modele
++ void actualiser(Sujet)
+}
+
+class ControleurImport {
+- Diagramme modele
++ void handle(ActionEvent)
+}
+
+class ControleurDeplacement {
+- Diagramme modele
++ void handle(MouseEvent)
+}
+
+interface StrategieExport {
++ void exporter(Diagramme,File)
+}
+
+class ExportPlantUML {
++ void exporter(Diagramme,File)
+- String genererTexte(Diagramme)
+}
+
+class ExportImage {
++ void exporter(Diagramme,File)
+}
+
+class GenerationSquelettes {
++ void exporter(Diagramme,File)
+- String genererClasse(ClasseUML)
+}
+
+class ControleurExport {
+- Diagramme modele
+- StrategieExport strategie
++ void setStrategie(StrategieExport)
++ void handle(ActionEvent)
+}
+
+Sujet <|.. Diagramme
+Observateur <|.. VueDiagramme
+Observateur <|.. VueInfos
+Diagramme --> "0..*" ClasseUML : -classes
+Diagramme --> "0..*" Relation : -relations
+Diagramme --> "0..*" Observateur : -observateurs
+ClasseUML --> "0..*" Attribut : -attributs
+ClasseUML --> "0..*" Methode : -methodes
+Relation --> "1" ClasseUML : -source
+Relation --> "1" ClasseUML : -cible
+
+VueDiagramme --> "1" Diagramme : -modele
+VueInfos --> "1" Diagramme : -modele
+
+ControleurImport --> "1" Diagramme : -modele
+ControleurDeplacement --> "1" Diagramme : -modele
+
+StrategieExport <|.. ExportPlantUML
+StrategieExport <|.. ExportImage
+StrategieExport <|.. GenerationSquelettes
+ControleurExport --> "1" Diagramme : -modele
+ControleurExport --> "0..1" StrategieExport : -strategie
+@enduml
