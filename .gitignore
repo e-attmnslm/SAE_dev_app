@@ -2,4 +2,6 @@
 .class/
 .project/
 *.iml
-.mvn/
+.xml
+.cmd
+
