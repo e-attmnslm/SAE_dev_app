@@ -27,7 +27,9 @@ public class Repertoire extends Explorateur {
                 if (el.isDirectory()) {
                     this.listefichier.add(new Repertoire(el));
                 } else {
-                    this.listefichier.add(new Fichier(el));
+                    if (el.getName().endsWith(".java") || el.getName().endsWith(".class")){
+                        this.listefichier.add(new Fichier(el));
+                    }
                 }
             }
 

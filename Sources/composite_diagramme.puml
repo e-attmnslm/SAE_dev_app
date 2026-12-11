@@ -1,0 +1,24 @@
+@startuml
+abstract class com.example.sources.Explorateur {
++ void afficher()
++ {abstract}void afficher(String)
+}
+
+class com.example.sources.Repertoire {
+- File rep
+- List<Explorateur> listefichier
++ void afficher(String)
+}
+
+
+class com.example.sources.Fichier {
+- File fichier
++ void afficher(String)
+}
+
+
+
+
+com.example.sources.Explorateur <|-- com.example.sources.Repertoire
+com.example.sources.Explorateur <|-- com.example.sources.Fichier
+@enduml
