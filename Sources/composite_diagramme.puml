@@ -14,11 +14,46 @@ class com.example.sources.Repertoire {
 class com.example.sources.Fichier {
 - File fichier
 + void afficher(String)
+}$
+class com.example.sources.ControleurImport {
++ void handle(ActionEvent)
+}
+
+class com.example.sources.MainApp {
++ {static} void main(String[])
+}
+
+class com.example.sources.VueConsole {
++ void actualiser(Sujet)
+}
+
+interface com.example.sources.Observateur {
++ void actualiser(Sujet)
+}
+
+class com.example.sources.Diagramme {
+- ArrayList<Observateur> observateurs
++ void enregistrerObservateur(Observateur)
++ void supprimerObservateur(Observateur)
++ void notifierObservateurs()
 }
 
 
+interface com.example.sources.Sujet {
++ void enregistrerObservateur(Observateur)
++ void supprimerObservateur(Observateur)
++ void notifierObservateurs()
+}
 
 
+com.example.sources.ControleurImport --> [0..1] com.example.sources.Diagramme : - modele
+com.example.sources.Diagramme ..|> com.example.sources.Sujet
+com.example.sources.VueConsole --> [0..1] com.example.sources.Diagramme : - mod
+com.example.sources.Diagramme --> [0..*] com.example.sources.Observateur
+com.example.sources.Observateur <|.. com.example.sources.VueConsole
+
+
+com.example.sources.MainApp --> com.example.sources.Explorateur
 com.example.sources.Explorateur <|-- com.example.sources.Repertoire
 com.example.sources.Explorateur <|-- com.example.sources.Fichier
 @enduml
