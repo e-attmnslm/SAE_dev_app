@@ -1,0 +1,3 @@
+Fonctionnalité(s) développée(s) lors de cette itération :
+Ce qui devra être réalisé est une analyse par introspection des classes Java ainsi que les classes Class afin de récupérer les données telles que : noms, attributs, constructeurs, méthodes, classes mère & interfaces. Nous aurons besoin de développer trois nouvelles classes. Les classes Relation, ClasseUML, Attribut et Methode. On réalisera également la classe Diagramme qui servira à récupérer les données pour les utiliser ultérieurement dans l'application JavaFX.
+Les cas d'utilisation correspondants sur le diagramme de cas s'intitulent "Afficher / masquer des éléments" et "Afficher / masquer parent et interfaces". Ce sont les bulles 3 et 4 en partant du haut.

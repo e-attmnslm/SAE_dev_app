@@ -1,0 +1,11 @@
+Déroulement (scénario) :
+1. L'utilisateur exécute la classe MainApp.java.
+2. Le Main initialise un Scanner.
+3. Le Scanner demande à l'utilisateur le nom du package que l'utilisateur souhaite afficher.
+4. Une fois le package choisi, un appel sur le constructeur de la classe AnalysePackage.java s'exécute.
+5. Ce constructeur vérifie différentes conditions :
+Si le package est null, une exception est lancée.
+Si le nom de fichier donné n'est pas un package, une exception est lancée.
+Si le package donné est vide, une exception est lancée.
+Si le package existe et contient des fichiers Java, l'ensemble des classes s'affichent dans la console.
+6. Une fois que le programme renvoie une erreur ou la liste des fichiers, il s'arrête.
