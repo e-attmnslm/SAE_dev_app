@@ -3,11 +3,15 @@ import java.io.File;
 import java.util.ArrayList;
 
 public class AnalysePackage  {
-    ArrayList<File> fichiers = new ArrayList<File>();
+    ArrayList<File> fichierjava = new ArrayList<File>();
     File dossier;
 
     public AnalysePackage(File dir) throws Exception {
         try {
+            if (dir == null) {
+                System.out.println("erreur: le package est null");
+                throw new Exception();
+            }
             if(!dir.isDirectory()){
                 System.out.println("erreur: pas un package");
                 throw new Exception();
@@ -15,13 +19,19 @@ public class AnalysePackage  {
 
             this.dossier = dir;
             File[] liste = dir.listFiles();
-            if (liste.length == 0) {
-                System.out.println("erreur: package vide");
+
+            for (File item : liste) {
+                if(item.isFile() && item.getName().endsWith(".java")){
+                    fichierjava.add(item);
+                }
+
+            }
+            if (fichierjava.isEmpty()) {
+                System.out.println("erreur: contient pas de fichier java");
                 throw new Exception();
             }
-            for (File item : liste) {
-                fichiers.add(item);
-            }
+
+
         }
         catch(Exception e){
             System.out.println("Veuillez réessayer");

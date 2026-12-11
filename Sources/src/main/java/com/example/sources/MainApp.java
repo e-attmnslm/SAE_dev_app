@@ -14,7 +14,7 @@ public class MainApp {
 
         File f = new File(n);
         AnalysePackage p = new AnalysePackage(f);
-        for(File fi : p.fichiers){
+        for(File fi : p.fichierjava){
             System.out.println(fi);
         }
 
