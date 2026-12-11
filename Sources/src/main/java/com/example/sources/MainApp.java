@@ -9,19 +9,11 @@ public class MainApp {
         Scanner sc = new Scanner(System.in);
 
         System.out.println("veuillez indiquer le package :" );
-        String n = sc.nextLine();
+//        String n = sc.nextLine();
 
-        File f = new File(n);
-        AnalysePackage p = new AnalysePackage(f);
-        for(File fi : p.fichierjava){
-            System.out.println(fi.getName());
-        }
-
-        for(File fi : p.fichierclasse){
-            System.out.println(fi.getName());
-        }
-
-
+        File f = new File("pkg 2");
+        Explorateur p = new Repertoire(f);
+        p.afficher();
 
     }
 }
