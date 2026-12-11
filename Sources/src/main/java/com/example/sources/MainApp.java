@@ -5,9 +5,8 @@ import java.util.Scanner;
 
 
 public class MainApp {
-    public static void main(String[] args) throws Exception{
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
-        boolean valide = false;
 
         System.out.println("veuillez indiquer le package :" );
         String n = sc.nextLine();

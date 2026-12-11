@@ -6,7 +6,7 @@ public class AnalysePackage  {
     ArrayList<File> fichierjava = new ArrayList<File>();
     File dossier;
 
-    public AnalysePackage(File dir) throws Exception {
+    public AnalysePackage(File dir) {
         try {
             if (dir == null) {
                 System.out.println("erreur: le package est null");
