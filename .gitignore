@@ -1,7 +1,7 @@
 .idea/
-.class/
+*.class/
 .project/
 *.iml
-.xml
-.cmd
-
+/pkg 2/
+/pkg/
+/pkge/
