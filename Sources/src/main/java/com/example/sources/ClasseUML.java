@@ -100,10 +100,10 @@ public class ClasseUML {
         return res;
     }
 
-    public static void main(String[] args) throws ClassNotFoundException {
-        ClasseUML c = new ClasseUML("com.example.sources.Model");
-//        ClasseUML c = new ClasseUML("Sources.pkge.A");
-        System.out.println(c);
-    }
+//    public static void main(String[] args) throws ClassNotFoundException {
+//        ClasseUML c = new ClasseUML("com.example.sources.Model");
+////        ClasseUML c = new ClasseUML("Sources.pkge.A");
+//        System.out.println(c);
+//    }
 
 }
