@@ -1,3 +1,5 @@
 Fonctionnalité(s) développée(s) lors de cette itération :
-Ce qui devra être réalisé est une analyse par introspection des classes Java ainsi que les classes Class afin de récupérer les données telles que : noms, attributs, constructeurs, méthodes, classes mère & interfaces. Nous aurons besoin de développer trois nouvelles classes. Les classes Relation, ClasseUML, Attribut et Methode. On réalisera également la classe Diagramme qui servira à récupérer les données pour les utiliser ultérieurement dans l'application JavaFX.
-Les cas d'utilisation correspondants sur le diagramme de cas s'intitulent "Afficher / masquer des éléments" et "Afficher / masquer parent et interfaces". Ce sont les bulles 3 et 4 en partant du haut.
+Ce qui devra être réalisé est une analyse par introspection des classes afin de récupérer les données telles que : noms, attributs, constructeurs, méthodes, classes mère & interfaces. Pour cela, nous aurons besoin de développer trois nouvelles classes. Les classes Relation, ClasseUML, Attribut et Methode.
+On réalisera également le début du MVC pour gérer l'import des packages via l'explorateur, ainsi que l'affichage des classes du package importé.
+Puis, nous implémenterons aussi la base de l'interface de l'application JavaFX pour avoir une vue basique sur l'application qu'on aura.
+Cas d'utilisation développé : analyse par introspection, affichage des classes d'un package.
