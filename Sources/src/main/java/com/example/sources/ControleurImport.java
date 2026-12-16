@@ -1,11 +1,31 @@
 package com.example.sources;
 
 import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.stage.DirectoryChooser;
+import javafx.stage.Stage;
 
-public class ControleurImport {
-    public ControleurImport(Diagramme d) {}
+import java.io.File;
+
+public class ControleurImport implements EventHandler<ActionEvent> {
+    Model modele;
+    Stage stage;
+    public ControleurImport(Model d,Stage s) {
+        this.modele = d;
+        this.stage = s;
+    }
 
     public void handle(ActionEvent e) {
+
+        DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setTitle("Choisir un package");
+        File dossier = chooser.showDialog(stage);
+        Explorateur p = new Repertoire(dossier);
+
+        p.afficher();
+
+
+
 
     }
 }

@@ -10,15 +10,20 @@ import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
 
+import java.io.File;
+
 public class JavaFX extends Application {
     @Override
     public void start(Stage primaryStage) throws Exception {
+
+        Model modele =new Model();
         BorderPane bp = new BorderPane();
 
         Button b1 = new Button("Importer package");
         Button b2 = new Button("Exporter");
         Button b3 = new Button("Générer Java");
-
+        ControleurImport controleurI = new ControleurImport(modele,primaryStage);
+        b1.setOnAction(controleurI);
         Label classes = new Label("Classes du package");
         Label attr = new Label("Attributs :");
         Label meth = new Label("Méthodes :");

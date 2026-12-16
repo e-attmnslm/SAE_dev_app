@@ -1,8 +1,10 @@
 package com.example.sources;
 
 public class VueConsole implements Observateur {
-
-    public VueConsole(Diagramme d) {}
+    Model modele;
+    public VueConsole(Model d) {
+        this.modele = d;
+    }
 
     @Override
     public void actualiser(Sujet s) {
