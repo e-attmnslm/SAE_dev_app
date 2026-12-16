@@ -48,9 +48,11 @@ public class Repertoire extends Explorateur {
     public ArrayList<Fichier> getListeFichier(){
         return this.listefichier;
     }
+
     public File getRep(){
         return this.rep;
     }
+
     @Override
     public void afficher(String niveau) {
         System.out.println(niveau + "-" + this.rep.getName());

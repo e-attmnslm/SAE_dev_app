@@ -55,7 +55,7 @@ public class ClasseUML {
         String res = "Constructeur: \n";
         for (Constructor c : this.constructeurs){
             String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
-            res = res + signe + c.getName() + '\n';
+            res = res + signe + c.getDeclaringClass().getSimpleName() + + '(' + this.getParametre(c) + ')' + '\n';
         }
         return res + '\n';
     }
@@ -75,12 +75,12 @@ public class ClasseUML {
         String res = "Méthodes: \n";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + '(' + this.getParametremethode(f) + ')' +  '\n';
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  '\n';
         }
         return res + '\n';
     }
 
-    public String getParametremethode(Method m){
+    public String getParametre(Executable m){
         String res = "";
         Class<?>[] param = m.getParameterTypes();
         Iterator<Class<?>> it = Arrays.asList(param).iterator();
@@ -100,10 +100,10 @@ public class ClasseUML {
         return res;
     }
 
-//    public static void main(String[] args) throws ClassNotFoundException {
-//        ClasseUML c = new ClasseUML("com.example.sources.Model");
-////        ClasseUML c = new ClasseUML("Sources.pkge.A");
-//        System.out.println(c);
-//    }
+    public static void main(String[] args) throws ClassNotFoundException {
+        ClasseUML c = new ClasseUML("com.example.sources.ClasseUML");
+//        ClasseUML c = new ClasseUML("Sources.pkge.A");
+        System.out.println(c);
+    }
 
 }
