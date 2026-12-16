@@ -21,17 +21,25 @@ public class ClasseUML {
 
     }
 
-//    public void analyserClasse(){
-//        System.out.println("Nom : " + this.classe.getName());
+    public String type(){
+        String type = "";
+        if (this.classe.isInterface()){
+            type = " <<Interface>> ";
+        } else if (Modifier.isAbstract(this.classe.getModifiers())) {
+            type = " <<Abstract>> ";
+        } else {
+            type = " <<Class>> ";
+        }
+        return type;
+
 //        System.out.println("Package : " + this.classe.getPackage());
 //        System.out.println("Classe mère : " + this.classe.getSuperclass());
-//        System.out.println("Interface ? " + this.classe.isInterface());
-//        System.out.println("type de classe : " + Modifier.toString(this.classe.getModifiers()));
-//    }
+    }
 
     public String getNom(){
         return this.nom;
     }
+
     public void setPosition(double nvx, double nvy){
         this.x = nvx;
         this.y = nvy;
@@ -65,6 +73,12 @@ public class ClasseUML {
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
             res = res + signe + f.getName() + '\n';
         }
+        return res;
+    }
+
+    public String toString() {
+        String res = "";
+        res = res + this.type() + '\n' + this.nom + '\n' + this.getAttributs() + this.getConstructeur() + this.getMethodes();
         return res;
     }
 
