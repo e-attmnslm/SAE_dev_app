@@ -63,9 +63,7 @@ public class ControleurImport implements EventHandler<ActionEvent> {
             }
 
             modele.setFichiers(p.getListeFichier());
-            for(ClasseUML c : modele.getClasses()){
-                System.out.println(c);
-            }
+
 
         } catch (Exception ex) {
             ex.printStackTrace();

@@ -9,6 +9,7 @@ public class VueConsole implements Observateur {
     @Override
     public void actualiser(Sujet s) {
         for(ClasseUML c : modele.getClasses()){
+            System.out.println(c);
         }
     }
 }

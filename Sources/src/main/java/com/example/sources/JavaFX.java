@@ -21,8 +21,10 @@ public class JavaFX extends Application {
         Model modele = new Model();
 
         VueClassePackage listeClasses = new VueClassePackage(modele);
+        VueConsole console = new VueConsole(modele);
 
         modele.enregistrerObservateur(listeClasses);
+        modele.enregistrerObservateur(console);
 
         BorderPane bp = new BorderPane();
 
@@ -38,7 +40,6 @@ public class JavaFX extends Application {
 //        ControleurExport controleurExport = new ControleurExport(primaryStage);
 //        exporter.setOnAction(controleurExport);
         Button b3 = new Button("Générer Java");
-        VueConsole vueconsole = new VueConsole(modele);
 
         HBox top = new HBox();
         top.setSpacing(10);
