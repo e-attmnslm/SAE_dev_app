@@ -23,6 +23,13 @@ public class ControleurImport implements EventHandler<ActionEvent> {
         Repertoire p = new Repertoire(dossier);
         for(Fichier f : p.getListeFichier()){
             System.out.println(p.getRep().getName()+"."+f.getNomF());
+            try{
+                modele.ajouterClasses(new ClasseUML(p.getRep().getName()+"."+f.getNomF()));
+            }
+            catch (ClassNotFoundException ex){
+                System.out.println("classe pas trouver");
+            }
+
         }
         modele.setFichiers(p.getListeFichier());
         p.afficher();

@@ -16,7 +16,12 @@ public class ClasseUML {
     private Method[] methodes;
 
     public ClasseUML(String n, double x, double y) throws ClassNotFoundException {
-        this.classe = Class.forName(this.nom);
+        this.classe = Class.forName(n);
+        this.nom = classe.getName();
+
+    }
+    public ClasseUML(String n) throws ClassNotFoundException {
+        this.classe = Class.forName(n);
         this.nom = classe.getName();
 
     }
