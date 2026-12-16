@@ -52,7 +52,7 @@ public class ClasseUML {
         String res = "Constructeur: \n";
         for (Constructor c : this.constructeurs){
             String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
-            res = res + signe + c.getDeclaringClass().getSimpleName() + + '(' + this.getParametre(c) + ')' + '\n';
+            res = res + signe + c.getDeclaringClass().getSimpleName() + '(' + this.getParametre(c) + ')' + '\n';
         }
         return res + '\n';
     }
@@ -97,10 +97,5 @@ public class ClasseUML {
         return res;
     }
 
-    public static void main(String[] args) throws ClassNotFoundException {
-        ClasseUML c = new ClasseUML("com.example.sources.ClasseUML");
-//        ClasseUML c = new ClasseUML("Sources.pkge.A");
-        System.out.println(c);
-    }
 
 }
