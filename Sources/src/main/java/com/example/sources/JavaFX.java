@@ -4,6 +4,7 @@ import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.CheckBox;
 import javafx.scene.layout.BorderPane;
@@ -28,23 +29,24 @@ public class JavaFX extends Application {
         // BOUTONS
         Button b1 = new Button("Importer package");
         ControleurImport controleur1 = new ControleurImport(modele, primaryStage);
+        Label format = new Label("Format d'exportation");
         b1.setOnAction(controleur1);
-        Button b2 = new Button("Exporter");
+        ComboBox<String> exporter = new ComboBox<>();
+
+        exporter.getItems().addAll("Fichier PNG", "Fichier JPEG", "Source plantUML", "Compilation plantUML");
+
+//        ControleurExport controleurExport = new ControleurExport(primaryStage);
+//        exporter.setOnAction(controleurExport);
         Button b3 = new Button("Générer Java");
         VueConsole vueconsole = new VueConsole(modele);
 
         HBox top = new HBox();
         top.setSpacing(10);
         top.setPadding(new Insets(10));
-        top.getChildren().addAll(b1, b2, b3);
+        top.getChildren().addAll(b1, format, exporter, b3);
 
         // LEFT
         Label classes = new Label("Classes du package");
-
-
-
-
-
         VBox left = new VBox();
         left.setSpacing(10);
         left.setPadding(new Insets(10));
@@ -68,7 +70,6 @@ public class JavaFX extends Application {
         Label meth = new Label("Méthodes : -");
 
         CheckBox parent = new CheckBox("Afficher la classe parente");
-
         CheckBox interfaces = new CheckBox("Afficher les interfaces");
 
         HBox bottom = new HBox();
@@ -76,8 +77,11 @@ public class JavaFX extends Application {
         bottom.setPadding(new Insets(10));
 
         VBox infos = new VBox();
+        HBox btns = new HBox();
         infos.setSpacing(10);
-        infos.getChildren().addAll(informations, attr, meth, parent, interfaces);
+        btns.setSpacing(10);
+        btns.getChildren().addAll(parent, interfaces);
+        infos.getChildren().addAll(informations, attr, meth, btns);
 
         bottom.getChildren().add(infos);
 

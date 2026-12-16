@@ -1,10 +1,9 @@
 package com.example.sources;
 
-import java.lang.reflect.Constructor;
-import java.lang.reflect.Field;
-import java.lang.reflect.Method;
-import java.lang.reflect.Modifier;
+import java.lang.reflect.*;
 import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Iterator;
 
 public class ClasseUML {
     Class<?> classe;
@@ -50,31 +49,45 @@ public class ClasseUML {
 
     public String getConstructeur(){
         this.constructeurs = this.classe.getDeclaredConstructors();
-        String res = "";
+        String res = "Constructeur: \n";
         for (Constructor c : this.constructeurs){
             String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
-            res = res + signe + c.getName() + '\n';
+            res = res + signe + c.getDeclaringClass().getSimpleName() + + '(' + this.getParametre(c) + ')' + '\n';
         }
-        return res;
+        return res + '\n';
     }
 
     public String getAttributs(){
         this.attributs = this.classe.getDeclaredFields();
-        String res = "";
+        String res = "Attributs: \n";
         for (Field f : this.attributs){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
             res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + '\n';
         }
-        return res;
+        return res + '\n';
     }
 
     public String getMethodes(){
         this.methodes = this.classe.getDeclaredMethods();
-        String res = "";
+        String res = "Méthodes: \n";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + '\n';
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  '\n';
         }
+        return res + '\n';
+    }
+
+    public String getParametre(Executable m){
+        String res = "";
+        Class<?>[] param = m.getParameterTypes();
+        Iterator<Class<?>> it = Arrays.asList(param).iterator();
+        while (it.hasNext()) {
+            Class<?> c = it.next();
+            res += c.getSimpleName();
+            if (it.hasNext()) res += ", ";
+        }
+//        for (Class<?> c : param){
+//        }
         return res;
     }
 
@@ -84,7 +97,10 @@ public class ClasseUML {
         return res;
     }
 
-
-
+    public static void main(String[] args) throws ClassNotFoundException {
+        ClasseUML c = new ClasseUML("com.example.sources.ClasseUML");
+//        ClasseUML c = new ClasseUML("Sources.pkge.A");
+        System.out.println(c);
+    }
 
 }
