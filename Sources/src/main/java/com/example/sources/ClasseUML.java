@@ -1,16 +1,34 @@
 package com.example.sources;
 
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.lang.reflect.Modifier;
 import java.util.ArrayList;
 
 public class ClasseUML {
+    Class<?> classe;
     private String nom;
     private double x;
     private double y;
-    private ArrayList<Attribut> attributs;
-    private ArrayList<Methode> methodes;
-    public ClasseUML(String n, double x, double y){
-        this.nom = n;
+    private Constructor[] constructeurs;
+    private Field[] attributs;
+    private Method[] methodes;
+
+    public ClasseUML(String n, double x, double y) throws ClassNotFoundException {
+        this.classe = Class.forName(this.nom);
+        this.nom = classe.getName();
+
     }
+
+//    public void analyserClasse(){
+//        System.out.println("Nom : " + this.classe.getName());
+//        System.out.println("Package : " + this.classe.getPackage());
+//        System.out.println("Classe mère : " + this.classe.getSuperclass());
+//        System.out.println("Interface ? " + this.classe.isInterface());
+//        System.out.println("type de classe : " + Modifier.toString(this.classe.getModifiers()));
+//    }
+
     public String getNom(){
         return this.nom;
     }
@@ -19,12 +37,38 @@ public class ClasseUML {
         this.y = nvy;
     }
 
-    public void ajouterAttribut(Attribut a){
-        this.attributs.add(a);
+
+    public String getConstructeur(){
+        this.constructeurs = this.classe.getDeclaredConstructors();
+        String res = "";
+        for (Constructor c : this.constructeurs){
+            String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
+            res = res + signe + c.getName() + '\n';
+        }
+        return res;
     }
 
-    public void ajouterMethode(Methode m){
-        this.methodes.add(m);
+    public String getAttributs(){
+        this.attributs = this.classe.getDeclaredFields();
+        String res = "";
+        for (Field f : this.attributs){
+            String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
+            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + '\n';
+        }
+        return res;
     }
+
+    public String getMethodes(){
+        this.methodes = this.classe.getDeclaredMethods();
+        String res = "";
+        for (Method f : this.methodes){
+            String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
+            res = res + signe + f.getName() + '\n';
+        }
+        return res;
+    }
+
+
+
 
 }
