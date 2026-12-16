@@ -1,0 +1,8 @@
+Déroulement (scénario) :
+1. L'utilisateur lance l'application JavaFX.
+2. Il clic sur le bouton d'importation.
+3. Une fenêtre de l'explorateur de l'OS respectif s'ouvre.
+4. L'utilisateur choisit un package à afficher sur l'interface JavaFX dans l'explorateur.
+5. Si le package contient des fichiers .java ou .class, ils s'affichent dans la liste des classes. Sinon, un message d'erreur s'affiche dans la console.
+6. Lorsque l'utilisateur sélectionne une classe, il peut visualiser les éléments de cette classe (nom, attributs, méthodes) dans la console.
+7. Quand l'utilisateur a terminé, il peut fermer la fenêtre JavaFX.
