@@ -11,6 +11,7 @@ public class Model implements Sujet{
 
     public Model(){
         this.observateurs = new ArrayList<Observateur>();
+        this.classes = new ArrayList<ClasseUML>();
         this.listeFichiers = new ArrayList<Fichier>();
     }
 

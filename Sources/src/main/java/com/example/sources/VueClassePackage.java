@@ -14,9 +14,7 @@ public class VueClassePackage extends ListView<String> implements Observateur {
         this.getItems().clear();
         for(Fichier ex : modele.getFichiers()){
             this.getItems().add(ex.getNomF());
-            System.out.println(ex.getNomF());
         }
-        System.out.println(this.getItems().size());
 
 
     }

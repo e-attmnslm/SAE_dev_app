@@ -15,15 +15,12 @@ public class ClasseUML {
     private Field[] attributs;
     private Method[] methodes;
 
-    public ClasseUML(String n, double x, double y) throws ClassNotFoundException {
-        this.classe = Class.forName(n);
-        this.nom = classe.getName();
 
-    }
-    public ClasseUML(String n) throws ClassNotFoundException {
-        this.classe = Class.forName(n);
-        this.nom = classe.getName();
+    public ClasseUML(String n, ClassLoader loader)
+            throws ClassNotFoundException {
 
+        this.classe = Class.forName(n, true, loader);
+        this.nom = classe.getName();
     }
 
     public String type(){
