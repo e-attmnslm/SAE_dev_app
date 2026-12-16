@@ -20,6 +20,10 @@ public class JavaFX extends Application {
 
         Model modele = new Model();
 
+        VueClassePackage listeClasses = new VueClassePackage(modele);
+
+        modele.enregistrerObservateur(listeClasses);
+
         BorderPane bp = new BorderPane();
 
         // BOUTONS
@@ -28,6 +32,7 @@ public class JavaFX extends Application {
         b1.setOnAction(controleur1);
         Button b2 = new Button("Exporter");
         Button b3 = new Button("Générer Java");
+        VueConsole vueconsole = new VueConsole(modele);
 
         HBox top = new HBox();
         top.setSpacing(10);
@@ -37,7 +42,9 @@ public class JavaFX extends Application {
         // LEFT
         Label classes = new Label("Classes du package");
 
-        ListView<String> listeClasses = new ListView<>();
+
+
+
 
         VBox left = new VBox();
         left.setSpacing(10);

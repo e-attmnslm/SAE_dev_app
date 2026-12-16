@@ -7,7 +7,8 @@ import java.util.List;
 public class Repertoire extends Explorateur {
 
     private File rep;
-    private List<Explorateur> listefichier = new ArrayList<>();
+    private ArrayList<Explorateur> listed = new ArrayList<>();
+    private ArrayList<Fichier> listefichier = new ArrayList<>();
 
     public Repertoire(File dir) {
         try {
@@ -25,9 +26,10 @@ public class Repertoire extends Explorateur {
 
             for (File el : docs) {
                 if (el.isDirectory()) {
-                    this.listefichier.add(new Repertoire(el));
+                    this.listed.add(new Repertoire(el));
                 } else {
                     if (el.getName().endsWith(".java") || el.getName().endsWith(".class")){
+                        this.listed.add(new Fichier(el));
                         this.listefichier.add(new Fichier(el));
                     }
                 }
@@ -39,6 +41,16 @@ public class Repertoire extends Explorateur {
         }
     }
 
+    public ArrayList<Explorateur> getListeD(){
+        return this.listed;
+    }
+
+    public ArrayList<Fichier> getListeFichier(){
+        return this.listefichier;
+    }
+    public File getRep(){
+        return this.rep;
+    }
     @Override
     public void afficher(String niveau) {
         System.out.println(niveau + "-" + this.rep.getName());

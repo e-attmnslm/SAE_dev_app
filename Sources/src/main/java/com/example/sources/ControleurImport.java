@@ -20,8 +20,17 @@ public class ControleurImport implements EventHandler<ActionEvent> {
         DirectoryChooser chooser = new DirectoryChooser();
         chooser.setTitle("Choisir un package");
         File dossier = chooser.showDialog(stage);
-        Explorateur p = new Repertoire(dossier);
+        Repertoire p = new Repertoire(dossier);
+        for(Fichier f : p.getListeFichier()){
+            //System.out.println(p.getRep().getName()+"."+f.getNomF());
+            try{
+                modele.ajouterClasses(new ClasseUML(p.getRep().getName()+"."+f.getNomF()));
+            }
+            catch (ClassNotFoundException ex){
+            }
 
+        }
+        modele.setFichiers(p.getListeFichier());
         p.afficher();
 
 

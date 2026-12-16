@@ -6,6 +6,13 @@ public class Model implements Sujet{
     private ArrayList<Observateur> observateurs;
     private ArrayList<ClasseUML> classes;
     private ArrayList<Relation> relations;
+    private ArrayList<Fichier> listeFichiers;
+
+
+    public Model(){
+        this.observateurs = new ArrayList<Observateur>();
+        this.listeFichiers = new ArrayList<Fichier>();
+    }
 
     public ArrayList<ClasseUML> getClasses(){
         return this.classes;
@@ -15,12 +22,25 @@ public class Model implements Sujet{
         return this.relations;
     }
 
+    public ArrayList<Fichier> getFichiers(){
+        return this.listeFichiers;
+    }
+    public void setListeFichiers(ArrayList<Fichier> f){
+        this.listeFichiers = f;
+    }
+
     public void ajouterClasses(ClasseUML c){
          this.classes.add(c);
+         notifierObservateurs();
     }
 
     public void ajouterRelation(Relation r){
          this.relations.add(r);
+         notifierObservateurs();
+    }
+    public void setFichiers(ArrayList<Fichier> nouveaux) {
+        this.listeFichiers = nouveaux;
+        notifierObservateurs();
     }
 
     @Override

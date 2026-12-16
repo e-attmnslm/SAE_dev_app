@@ -11,9 +11,9 @@ public class MainApp {
         System.out.println("veuillez indiquer le package :" );
 //        String n = sc.nextLine();
 
-        File f = new File("pkg 2");
-        Explorateur p = new Repertoire(f);
-        p.afficher();
+        //File f = new File("pkg 2");
+        //Explorateur p = new Repertoire(f);
+        //p.afficher();
 
     }
 }
