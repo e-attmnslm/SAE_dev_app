@@ -19,6 +19,7 @@ public class Interface_Graphique extends Application {
 
         VueClassePackage listeClasses = new VueClassePackage(modele);
         VueConsole console = new VueConsole(modele);
+        VueInfos info = new VueInfos(modele);
 
         modele.enregistrerObservateur(listeClasses);
         modele.enregistrerObservateur(console);
