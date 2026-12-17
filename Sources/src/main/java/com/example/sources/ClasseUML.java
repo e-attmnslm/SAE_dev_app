@@ -77,6 +77,15 @@ public class ClasseUML {
         return res + '\n';
     }
 
+    public String getMethodesInterface() {
+        String res = "";
+        for (Method f : this.methodes) {
+            String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ") ";
+        }
+        return res;
+    }
+
     public String getParametre(Executable m){
         String res = "";
         Class<?>[] param = m.getParameterTypes();
