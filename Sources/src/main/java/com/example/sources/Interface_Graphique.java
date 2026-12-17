@@ -7,13 +7,10 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.CheckBox;
-import javafx.scene.layout.BorderPane;
-import javafx.scene.layout.HBox;
-import javafx.scene.layout.Pane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
-public class JavaFX extends Application {
+public class Interface_Graphique extends Application {
 
     @Override
     public void start(Stage primaryStage) {
@@ -57,8 +54,14 @@ public class JavaFX extends Application {
         // CENTRE
         Label diag = new Label("Visualisation du diagramme de classes");
 
-        Pane center = new Pane();
-        center.setStyle("-fx-background-color: white;");
+        VueDiagramme center = new VueDiagramme(modele);
+        center.setStyle("-fx-background-color: white;"
+                + "-fx-border-color: #b0b0b0;"
+                + "-fx-border-width: 1;"
+                + "-fx-border-radius: 5;"
+                + "-fx-background-radius: 5;");
+        modele.enregistrerObservateur(center);
+        VBox.setVgrow(center, Priority.ALWAYS);
 
         VBox milieu = new VBox();
         milieu.setSpacing(10);
