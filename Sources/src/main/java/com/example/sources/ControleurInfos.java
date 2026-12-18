@@ -6,12 +6,12 @@ import javafx.event.EventHandler;
 import javafx.scene.input.MouseEvent;
 
 
-public class ControleurClickClass implements EventHandler<MouseEvent> {
+public class ControleurInfos implements EventHandler<MouseEvent> {
 
     Model modele;
     VueClassePackage liste;
 
-    public ControleurClickClass(Model d, VueClassePackage l) {
+    public ControleurInfos(Model d, VueClassePackage l) {
         this.modele = d;
         this.liste=l;
     }

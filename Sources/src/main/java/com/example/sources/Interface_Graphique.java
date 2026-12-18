@@ -19,7 +19,7 @@ public class Interface_Graphique extends Application {
         Model modele = new Model();
 
         VueClassePackage listeClasses = new VueClassePackage(modele);
-        ControleurClickClass controlClick = new ControleurClickClass(modele,listeClasses);
+        ControleurInfos controlClick = new ControleurInfos(modele,listeClasses);
         VueConsole console = new VueConsole(modele);
         VueInfos info = new VueInfos(modele);
 
