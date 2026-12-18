@@ -23,6 +23,7 @@ public class ControleurImport implements EventHandler<ActionEvent> {
     public void handle(ActionEvent e) {
 
         DirectoryChooser chooser = new DirectoryChooser();
+        chooser.setInitialDirectory(new File("."));
         chooser.setTitle("Choisir un package");
 
         File dossier = chooser.showDialog(stage);

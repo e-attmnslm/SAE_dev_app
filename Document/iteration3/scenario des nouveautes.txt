@@ -1,0 +1,5 @@
+Déroulement (scénario) :
+1. L'utilisateur importe un package dans l'application JavaFX.
+2. Il clic sur le bouton sur une classe, ce qui affichera les informations relatives à celles-ci (méthodes, attributs) dans la partie inférieure de l'application.
+3. Une fois que l'utilisateur a sélectionné une classe dans la liste, il peut cliquer dans la zone de la partie centrale pour ajouter cette classe sur l'interface graphique, ce qui constituera le diagramme de classe.
+4. Lorsque l'utilisateur a terminé son diagramme, il peut fermer l'application.

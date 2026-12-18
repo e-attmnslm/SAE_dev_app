@@ -56,6 +56,7 @@ public class Interface_Graphique extends Application {
         Label diag = new Label("Visualisation du diagramme de classes");
 
         VueDiagramme center = new VueDiagramme(modele);
+        new ControleurClic(center, modele, listeClasses);
         center.setStyle("-fx-background-color: white;"
                 + "-fx-border-color: #b0b0b0;"
                 + "-fx-border-width: 1;"
