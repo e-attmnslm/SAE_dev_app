@@ -18,11 +18,14 @@ public class Interface_Graphique extends Application {
         Model modele = new Model();
 
         VueClassePackage listeClasses = new VueClassePackage(modele);
+        ControleurClickClass controlClick = new ControleurClickClass(modele,listeClasses);
+        listeClasses.setOnMouseClicked(controlClick);
         VueConsole console = new VueConsole(modele);
         VueInfos info = new VueInfos(modele);
 
         modele.enregistrerObservateur(listeClasses);
         modele.enregistrerObservateur(console);
+        modele.enregistrerObservateur(info);
 
         BorderPane bp = new BorderPane();
 
@@ -65,6 +68,7 @@ public class Interface_Graphique extends Application {
         modele.enregistrerObservateur(center);
         VBox.setVgrow(center, Priority.ALWAYS);
 
+
         VBox milieu = new VBox();
         milieu.setSpacing(10);
         milieu.getChildren().addAll(diag, center);
@@ -72,8 +76,7 @@ public class Interface_Graphique extends Application {
         // BOTTOM
         Label informations = new Label("Informations de la classe sélectionnée");
 
-        Label attr = new Label("Attributs : -");
-        Label meth = new Label("Méthodes : -");
+
 
         CheckBox parent = new CheckBox("Afficher la classe parente");
         CheckBox interfaces = new CheckBox("Afficher les interfaces");
@@ -87,7 +90,7 @@ public class Interface_Graphique extends Application {
         infos.setSpacing(10);
         btns.setSpacing(10);
         btns.getChildren().addAll(parent, interfaces);
-        infos.getChildren().addAll(informations, attr, meth, btns);
+        infos.getChildren().addAll(informations,info, btns);
 
         bottom.getChildren().add(infos);
 

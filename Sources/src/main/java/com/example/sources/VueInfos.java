@@ -11,11 +11,14 @@ public class VueInfos extends Label implements Observateur {
 
     @Override
     public void actualiser(Sujet s) {
-        for (ClasseUML c : modele.getClasses()) {
-            System.out.println(c.getMethodesInterface());
+        String infos;
+        if (modele.getClasseSelect() != null){
+             infos = ""+modele.getClasseSelect().toStringInfo();
         }
-        for (ClasseUML c : modele.getClasses()) {
-            System.out.println(c.getAttributs());
+        else{
+            infos="Classe n'existe pas \n";
         }
+
+        this.setText(infos);
     }
 }
