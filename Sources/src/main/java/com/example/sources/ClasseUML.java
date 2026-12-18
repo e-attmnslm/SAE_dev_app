@@ -49,7 +49,8 @@ public class ClasseUML {
 
     public String getConstructeur(){
         this.constructeurs = this.classe.getDeclaredConstructors();
-        String res = "Constructeur: \n";
+//        String res = "Constructeur: \n";
+        String res = "";
         for (Constructor c : this.constructeurs){
             String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
             res = res + signe + c.getDeclaringClass().getSimpleName() + '(' + this.getParametre(c) + ')' + '\n';
@@ -59,7 +60,8 @@ public class ClasseUML {
 
     public String getAttributs(){
         this.attributs = this.classe.getDeclaredFields();
-        String res = "Attributs: \n";
+//        String res = "Attributs: \n";
+        String res = "";
         for (Field f : this.attributs){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
             res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + ' ';
@@ -69,7 +71,8 @@ public class ClasseUML {
 
     public String getMethodes(){
         this.methodes = this.classe.getDeclaredMethods();
-        String res = "Méthodes: \n";
+//        String res = "Méthodes: \n";
+        String res = "";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
             res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  ' ';
