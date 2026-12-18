@@ -64,18 +64,37 @@ public class ClasseUML {
         String res = "";
         for (Field f : this.attributs){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + ' ';
+            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + '\n';
         }
         return res + '\n';
     }
 
     public String getMethodes(){
         this.methodes = this.classe.getDeclaredMethods();
-//        String res = "Méthodes: \n";
         String res = "";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  ' ';
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  '\n';
+        }
+        return res + '\n';
+    }
+
+    public String afficheAttribut(){
+        this.attributs = this.classe.getDeclaredFields();
+        String res = "Attributs: \n";
+        for (Field f : this.attributs){
+            String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
+            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + " , ";
+        }
+        return res + '\n';
+    }
+
+    public String afficheMethode(){
+        this.methodes = this.classe.getDeclaredMethods();
+        String res = "Méthodes: \n";
+        for (Method f : this.methodes){
+            String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  " , ";
         }
         return res + '\n';
     }
@@ -111,7 +130,7 @@ public class ClasseUML {
 
     public String toStringInfo() {
         String res = "";
-        res = res + this.getAttributs() +'\n'+ this.getMethodes() +'\n';
+        res = res + this.afficheAttribut() +'\n'+ this.afficheMethode() +'\n';
         return res;
     }
 

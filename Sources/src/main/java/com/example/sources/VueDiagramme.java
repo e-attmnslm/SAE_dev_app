@@ -18,20 +18,15 @@ public class VueDiagramme extends Pane implements Observateur {
 
     public void ajouterClasse(ClasseUML classe, double x, double y) {
 
-        VBox boite = new VBox();
+        ClasseGraphique cg = new ClasseGraphique(classe);
 
-        Label nom = new Label(classe.getNom());
 
-        boite.getChildren().add(nom);
 
-        boite.setStyle("-fx-border-color: black;"
-                + "-fx-background-color: white;"
-                + "-fx-padding: 10;"
-        );
 
-        boite.setLayoutX(x);
-        boite.setLayoutY(y);
 
-        this.getChildren().add(boite);
+        cg.setLayoutX(x);
+        cg.setLayoutY(y);
+
+        this.getChildren().add(cg);
     }
 }
