@@ -22,7 +22,13 @@ public class ClasseUML {
         this.nom = classe.getName();
     }
 
-    public String type(){
+    public ClasseUML(String n) throws ClassNotFoundException {
+        this.classe = Class.forName(n);
+        this.nom = classe.getSimpleName();
+
+    }
+
+    public String gettypeConstr(){
         String type = "";
         if (this.classe.isInterface()){
             type = " <<Interface>> ";
@@ -38,6 +44,9 @@ public class ClasseUML {
     }
 
     public String getNom(){
+//        String res = "";
+//        res = res + this.gettypeConstr() + '\n' + this.nom;
+//        return res;
         return this.nom;
     }
 
@@ -49,7 +58,8 @@ public class ClasseUML {
 
     public String getConstructeur(){
         this.constructeurs = this.classe.getDeclaredConstructors();
-        String res = "Constructeur: \n";
+//        String res = "Constructeur: \n";
+        String res = "";
         for (Constructor c : this.constructeurs){
             String signe = Modifier.isPrivate(c.getModifiers()) ? "-" : "+";
             res = res + signe + c.getDeclaringClass().getSimpleName() + '(' + this.getParametre(c) + ')' + '\n';
@@ -59,7 +69,8 @@ public class ClasseUML {
 
     public String getAttributs(){
         this.attributs = this.classe.getDeclaredFields();
-        String res = "Attributs: \n";
+//        String res = "Attributs: \n";
+        String res = "";
         for (Field f : this.attributs){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
             res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + '\n';
@@ -69,10 +80,11 @@ public class ClasseUML {
 
     public String getMethodes(){
         this.methodes = this.classe.getDeclaredMethods();
-        String res = "Méthodes: \n";
+//        String res = "Méthodes: \n";
+        String res = "";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  '\n';
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + "): " + f.getReturnType().getSimpleName() +  '\n';
         }
         return res + '\n';
     }
@@ -102,7 +114,7 @@ public class ClasseUML {
 
     public String toString() {
         String res = "";
-        res = res + this.type() + '\n' + this.nom + '\n' + this.getAttributs() + this.getConstructeur() + this.getMethodes();
+        res = res + this.gettypeConstr() + '\n' + this.nom + '\n' + this.getAttributs() + this.getConstructeur() + this.getMethodes();
         return res;
     }
 

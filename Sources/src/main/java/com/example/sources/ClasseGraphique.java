@@ -1,6 +1,8 @@
 package com.example.sources;
 
 
+import javafx.geometry.Insets;
+import javafx.geometry.Pos;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 
@@ -9,34 +11,47 @@ public class ClasseGraphique extends VBox {
     private ClasseUML classe;
 
     public ClasseGraphique(ClasseUML classe) {
-
+        //initialisation de la classe
         this.classe = classe;
 
-        Label nom = new Label(classe.getNom());
+        //mis en forme de l'entête
+        VBox entete = new VBox();
+        Label type = new Label(this.classe.gettypeConstr());
+        Label nom = new Label(this.classe.getNom());
+        entete.setAlignment(Pos.CENTER);
+        entete.getChildren().addAll(type,nom);
+        entete.setStyle("-fx-background-color: #abadbb;" +
+                "-fx-border-color: black;" +
+                "-fx-border-width: 1px;"
+        );
 
+        // conteneurs des éléments
         VBox attributs = new VBox();
         VBox methodes = new VBox();
 
         // Affichage des attributs
-//        for (Field attribut : classe.getClasse().getDeclaredFields()) {
-//            attributs.getChildren().add(new Label(attribut.getName() + " : " + attribut.getType().getSimpleName())
-//            );
-//        }
         attributs.getChildren().add(new Label(this.classe.getAttributs()));
+        attributs.setPadding(new Insets(0,5,0,5));
+        attributs.setStyle(
+                "-fx-background-color: #eeeeee;" +
+                        "-fx-border-color: black;" +
+                        "-fx-border-width: 0px 1px 1px 1px;"
+        );
+
+
 
         // Affichage des méthodes
-//        for (Method methode : classe.getClasse().getDeclaredMethods()) {
-//            methodes.getChildren().add(new Label(methode.getName() + "()"));
-//        }
         methodes.getChildren().add(new Label(this.classe.getMethodes()));
-
-
-        getChildren().addAll(nom, attributs, methodes);
-
-        setStyle(
-                "-fx-border-color: black;" +
-                        "-fx-background-color: white;" +
-                        "-fx-padding: 5;"
+        methodes.setPadding(new Insets(0,5,0,5));
+        methodes.setStyle(
+                "-fx-background-color: #eeeeee;" +
+                        "-fx-border-color: black;" +
+                        "-fx-border-width: 0px 1px 1px 1px;"
         );
+
+
+        this.setAlignment(Pos.CENTER);
+        this.getChildren().addAll(entete, attributs, methodes);
+
     }
 }
