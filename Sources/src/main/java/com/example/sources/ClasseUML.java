@@ -19,7 +19,7 @@ public class ClasseUML {
             throws ClassNotFoundException {
 
         this.classe = Class.forName(n, true, loader);
-        this.nom = classe.getName();
+        this.nom = classe.getSimpleName();
     }
 
     public String type(){
