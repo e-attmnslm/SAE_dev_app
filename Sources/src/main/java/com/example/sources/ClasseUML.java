@@ -62,7 +62,7 @@ public class ClasseUML {
         String res = "Attributs: \n";
         for (Field f : this.attributs){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + '\n';
+            res = res + signe + f.getName() + ": " + f.getType().getSimpleName() + ' ';
         }
         return res + '\n';
     }
@@ -72,7 +72,7 @@ public class ClasseUML {
         String res = "Méthodes: \n";
         for (Method f : this.methodes){
             String signe = Modifier.isPrivate(f.getModifiers()) ? "-" : "+";
-            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  '\n';
+            res = res + signe + f.getName() + '(' + this.getParametre(f) + ')' +  ' ';
         }
         return res + '\n';
     }
@@ -103,6 +103,12 @@ public class ClasseUML {
     public String toString() {
         String res = "";
         res = res + this.type() + '\n' + this.nom + '\n' + this.getAttributs() + this.getConstructeur() + this.getMethodes();
+        return res;
+    }
+
+    public String toStringInfo() {
+        String res = "";
+        res = res + this.getAttributs() +'\n'+ this.getMethodes() +'\n';
         return res;
     }
 
