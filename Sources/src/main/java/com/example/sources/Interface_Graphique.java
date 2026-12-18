@@ -7,6 +7,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.CheckBox;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.*;
 import javafx.stage.Stage;
 
@@ -19,7 +20,6 @@ public class Interface_Graphique extends Application {
 
         VueClassePackage listeClasses = new VueClassePackage(modele);
         ControleurClickClass controlClick = new ControleurClickClass(modele,listeClasses);
-        listeClasses.setOnMouseClicked(controlClick);
         VueConsole console = new VueConsole(modele);
         VueInfos info = new VueInfos(modele);
 
@@ -60,6 +60,7 @@ public class Interface_Graphique extends Application {
 
         VueDiagramme center = new VueDiagramme(modele);
         new ControleurClic(center, modele, listeClasses);
+        listeClasses.addEventHandler(MouseEvent.MOUSE_CLICKED, controlClick);
         center.setStyle("-fx-background-color: white;"
                 + "-fx-border-color: #b0b0b0;"
                 + "-fx-border-width: 1;"
